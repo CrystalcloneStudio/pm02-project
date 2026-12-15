@@ -7,6 +7,6 @@
 
 ### Пара №3. 12:20 - 13:05, 13:10 - 13:55
 
-1. Создать репозитории на сайтах: GitFlic, GitVerse, GitLab или GitHub.
+1. Создать репозитории на сайтах: GitFlic, GitVerse, Sourcecraft, GitHub, GitLab, Gitea.
 
 2. Выбрать тему для индивидуального задания. 
