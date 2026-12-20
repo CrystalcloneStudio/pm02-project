@@ -1,30 +1,30 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 
 public class FadeIn : MonoBehaviour
 {
-    [Header("Настройки появления")]
-    [Tooltip("Изображение чёрного экрана")]
+    [Header("РќР°СЃС‚СЂРѕР№РєРё РїРѕСЏРІР»РµРЅРёСЏ")]
+    [Tooltip("РР·РѕР±СЂР°Р¶РµРЅРёРµ С‡С‘СЂРЅРѕРіРѕ СЌРєСЂР°РЅР°")]
     public Image blackScreen;
 
-    [Tooltip("Длительность исчезновения в секундах")]
+    [Tooltip("Р”Р»РёС‚РµР»СЊРЅРѕСЃС‚СЊ РёСЃС‡РµР·РЅРѕРІРµРЅРёСЏ РІ СЃРµРєСѓРЅРґР°С…")]
     public float fadeDuration = 2f;
 
     void Start()
     {
         if (blackScreen == null)
         {
-            Debug.LogError("Black Screen не назначен!");
+            Debug.LogError("Black Screen РЅРµ РЅР°Р·РЅР°С‡РµРЅ!");
             return;
         }
 
-        // Убедимся, что экран полностью чёрный в начале
+        // РЈР±РµРґРёРјСЃСЏ, С‡С‚Рѕ СЌРєСЂР°РЅ РїРѕР»РЅРѕСЃС‚СЊСЋ С‡С‘СЂРЅС‹Р№ РІ РЅР°С‡Р°Р»Рµ
         Color color = blackScreen.color;
         color.a = 1f;
         blackScreen.color = color;
 
-        // Запускаем плавное исчезновение
+        // Р—Р°РїСѓСЃРєР°РµРј РїР»Р°РІРЅРѕРµ РёСЃС‡РµР·РЅРѕРІРµРЅРёРµ
         StartCoroutine(FadeOut());
     }
 
@@ -44,13 +44,13 @@ public class FadeIn : MonoBehaviour
             yield return null;
         }
 
-        // Гарантированно делаем экран прозрачным в конце
+        // Р“Р°СЂР°РЅРёСЂРѕРІР°РЅРЅРѕ РґРµР»Р°РµРј СЌРєСЂР°РЅ РїСЂРѕР·СЂР°С‡РЅС‹Рј РІ РєРѕРЅС†Рµ
         Color finalColor = blackScreen.color;
         finalColor.a = 0f;
         blackScreen.color = finalColor;
         Destroy(blackScreen);
 
-        // Можно отключить объект, чтобы он не мешал
+        // РњРѕР¶РЅРѕ РѕС‚РєР»СЋС‡РёС‚СЊ РѕР±СЉРµРєС‚, С‡С‚РѕР±С‹ РѕРЅ РЅРµ РјРµС€Р°Р»
         blackScreen.gameObject.SetActive(false);
     }
 }

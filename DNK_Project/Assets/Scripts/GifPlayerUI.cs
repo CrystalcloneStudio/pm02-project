@@ -1,17 +1,17 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 
 public class GifPlayerUI : MonoBehaviour
 {
-    [Header("Настройки анимации")]
-    [Tooltip("Папка с кадрами внутри папки Resources")]
+    [Header("РќР°СЃС‚СЂРѕР№РєРё Р°РЅРёРјР°С†РёРё")]
+    [Tooltip("РџР°РїРєР° СЃ РєР°РґСЂР°РјРё РІРЅСѓС‚СЂРё РїР°РїРєРё Resources")]
     public string folderPath = "MainMenuBack";
 
-    [Tooltip("Скорость воспроизведения (кадров в секунду)")]
+    [Tooltip("РЎРєРѕСЂРѕСЃС‚СЊ РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёСЏ (РєР°РґСЂРѕРІ РІ СЃРµРєСѓРЅРґСѓ)")]
     public float framesPerSecond = 12f;
 
-    [Tooltip("Зациклить анимацию")]
+    [Tooltip("Р—Р°С†РёРєР»РёС‚СЊ Р°РЅРёРјР°С†РёСЋ")]
     public bool loop = true;
 
     private Image imageComponent;
@@ -24,25 +24,25 @@ public class GifPlayerUI : MonoBehaviour
         imageComponent = GetComponent<Image>();
         if (imageComponent == null)
         {
-            Debug.LogError("На объекте нет компонента Image!");
+            Debug.LogError("РќР° РѕР±СЉРµРєС‚Рµ РЅРµС‚ РєРѕРјРїРѕРЅРµРЅС‚Р° Image!");
             return;
         }
 
-        // Загружаем все спрайты из папки Resources/MainMenuBack
+        // Р—Р°РіСЂСѓР¶Р°РµРј РІСЃРµ СЃРїСЂР°Р№С‚С‹ РёР· РїР°РїРєРё Resources/MainMenuBack
         frames = Resources.LoadAll<Sprite>(folderPath);
 
         if (frames == null || frames.Length == 0)
         {
-            Debug.LogError($"Не удалось загрузить кадры из Resources/{folderPath}. Убедитесь, что папка называется Resources и кадры имеют тип Sprite.");
+            Debug.LogError($"РќРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РіСЂСѓР·РёС‚СЊ РєР°РґСЂС‹ РёР· Resources/{folderPath}. РЈР±РµРґРёС‚РµСЃСЊ, С‡С‚Рѕ РїР°РїРєР° РЅР°Р·С‹РІР°РµС‚СЃСЏ Resources Рё РєР°РґСЂС‹ РёРјРµСЋС‚ С‚РёРї Sprite.");
             return;
         }
 
-        // Сортируем кадры по имени (0, 1, 2...), чтобы порядок был правильным
+        // РЎРѕСЂС‚РёСЂСѓРµРј РєР°РґСЂС‹ РїРѕ РёРјРµРЅРё (0, 1...), С‡С‚РѕР±С‹ РїРѕСЂСЏРґРѕРє Р±С‹Р» РїСЂР°РІРёР»СЊРЅС‹Рј
         System.Array.Sort(frames, (a, b) =>
             int.Parse(a.name).CompareTo(int.Parse(b.name))
         );
 
-        // Устанавливаем первый кадр
+        // РЈСЃС‚Р°РЅР°РІР»РёРІР°РµРј РїРµСЂРІС‹Р№ РєР°РґСЂ
         imageComponent.sprite = frames[0];
     }
 

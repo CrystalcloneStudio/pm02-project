@@ -1,13 +1,13 @@
-using UnityEngine;
+п»їusing UnityEngine;
 using UnityEngine.EventSystems;
 
 public class HoverScale : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    [Header("Настройки увеличения")]
-    [Tooltip("Во сколько раз увеличивать кнопку при наведении")]
+    [Header("РќР°СЃС‚СЂРѕР№РєРё СѓРІРµР»РёС‡РµРЅРёСЏ")]
+    [Tooltip("Р’Рѕ СЃРєРѕР»СЊРєРѕ СЂР°Р· СѓРІР»РёС‡РёРІР°С‚СЊ РєРЅРѕРїРєСѓ РїСЂРё РЅР°РІРµРґРµРЅРёРё")]
     public float scaleMultiplier = 1.15f;
 
-    [Tooltip("Скорость плавного изменения размера")]
+    [Tooltip("РЎРєРѕСЂРѕСЃС‚СЊ РїР»Р°РІРЅРѕРіРѕ РёР·РјРµРЅРµРЅРёСЏ СЂР°Р·РјРµСЂР°")]
     public float speed = 10f;
 
     private Vector3 originalScale;
