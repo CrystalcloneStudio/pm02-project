@@ -16,6 +16,10 @@ public class ProteinFoldingVisualizer : MonoBehaviour
     public bool isPlaying = true;
     public float playbackSpeed = 0.15f;
 
+    [Header("Шаблон материала (перетащить из Assets)")]
+    public Material opaqueMaterialTemplate;
+
+
     [Header("Оптимизация")]
     public bool enableGpuInstancing = true;
     public float lastGenerationMs { get; private set; }
@@ -220,13 +224,22 @@ public class ProteinFoldingVisualizer : MonoBehaviour
 
     private Material CreateLitMat(Color color)
     {
-        Shader shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
-        return new Material(shader)
+        Material mat;
+        if (opaqueMaterialTemplate != null)
         {
-            color = color,
-            enableInstancing = enableGpuInstancing
-        };
+            mat = new Material(opaqueMaterialTemplate);
+        }
+        else
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Sprites/Default");
+            mat = new Material(shader);
+        }
+
+        mat.color = color;
+        mat.enableInstancing = enableGpuInstancing;
+        return mat;
     }
+
 
     private Material GetMaterialForAminoAcid(char aa)
     {

@@ -157,6 +157,8 @@ MonoBehaviour:
   progress: 0
   isPlaying: 1
   playbackSpeed: 0.12
+  opaqueMaterialTemplate: {fileID: 2100000, guid: cf97635f7cf81e7419e6f07289beee56, type: 2}
+  transparentMaterialTemplate: {fileID: 2100000, guid: 3ce0a4c7ab9cb584891063b2b7f3c9da, type: 2}
   enableGpuInstancing: 1
 --- !u!4 &142018433
 Transform:
@@ -208,6 +210,7 @@ MonoBehaviour:
   progress: 0
   isPlaying: 1
   playbackSpeed: 0.15
+  opaqueMaterialTemplate: {fileID: 2100000, guid: cf97635f7cf81e7419e6f07289beee56, type: 2}
   enableGpuInstancing: 1
 --- !u!4 &342320847
 Transform:

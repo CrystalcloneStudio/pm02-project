@@ -20,10 +20,17 @@ public class DnaPolymeraseVisualizer : MonoBehaviour
     public bool isPlaying = true;
     public float playbackSpeed = 0.12f;
 
+    [Header("Шаблоны материалов (перетащить из Assets)")]
+    public Material opaqueMaterialTemplate;
+    public Material transparentMaterialTemplate;
+
+
     [Header("Оптимизация")]
     public bool enableGpuInstancing = true;
     public float lastGenerationMs { get; private set; }
     public Vector3 CurrentForkWorldPos => polymeraseObj != null ? polymeraseObj.position : transform.position;
+
+
 
     private string sequence;
     private readonly List<Transform> strand0 = new();
@@ -227,22 +234,24 @@ public class DnaPolymeraseVisualizer : MonoBehaviour
 
     private Material CreateUrpMaterial(Color color, bool transparent = false)
     {
-        Shader shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard");
-        Material mat = new Material(shader)
+        Material source = transparent ? transparentMaterialTemplate : opaqueMaterialTemplate;
+        Material mat;
+
+        if (source != null)
         {
-            color = color,
-            enableInstancing = enableGpuInstancing
-        };
-        if (transparent)
-        {
-            mat.SetFloat("_Surface", 1f);
-            mat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
-            mat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
-            mat.SetInt("_ZWrite", 0);
-            mat.renderQueue = 3000;
+            mat = new Material(source);
         }
+        else
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Sprites/Default");
+            mat = new Material(shader);
+        }
+
+        mat.color = color;
+        mat.enableInstancing = enableGpuInstancing;
         return mat;
     }
+
 
     private Transform SpawnSphere(string objName, Vector3 localPos, float diameter, Material mat)
     {
