@@ -24,6 +24,42 @@ public class ProteinFoldingVisualizer : MonoBehaviour
     public bool enableGpuInstancing = true;
     public float lastGenerationMs { get; private set; }
 
+    public Vector3 NTerminusPos => residueTransforms.Count > 0 ? residueTransforms[0].position : transform.position;
+    public Vector3 CTerminusPos => residueTransforms.Count > 0 ? residueTransforms[residueTransforms.Count - 1].position : transform.position;
+    public Vector3 MidResiduePos => residueTransforms.Count > 2 ? residueTransforms[residueTransforms.Count / 2].position : transform.position;
+
+    public string MidResidueLabel
+    {
+        get
+        {
+            if (residues.Count <= 2) return "Аминокислота";
+            char code = residues[residues.Count / 2].code;
+            return $"Остаток {code} ({GetGroupRuName(code)})";
+        }
+    }
+
+    private string GetGroupRuName(char aa)
+    {
+        if ("AILMFWVPG".Contains(aa)) return "гидрофобный";
+        if ("STNQY".Contains(aa)) return "полярный";
+        if ("KRH".Contains(aa)) return "положит. заряд";
+        if ("DE".Contains(aa)) return "отрицат. заряд";
+        if (aa == 'C') return "цистеин / S-S";
+        return "нейтральный";
+    }
+
+    public IEnumerable<(Vector3 pos, string label)> GetAllResidueLabels()
+    {
+        for (int i = 0; i < residueTransforms.Count; i++)
+        {
+            if (residueTransforms[i] != null && i < residues.Count)
+            {
+                yield return (residueTransforms[i].position, $"{residues[i].code}");
+            }
+        }
+    }
+
+
     private struct ResidueData
     {
         public char code;

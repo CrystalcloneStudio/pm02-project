@@ -30,6 +30,51 @@ public class DnaPolymeraseVisualizer : MonoBehaviour
     public float lastGenerationMs { get; private set; }
     public Vector3 CurrentForkWorldPos => polymeraseObj != null ? polymeraseObj.position : transform.position;
 
+    public Vector3 Strand0LabelPos => strand0.Count > 2 ? strand0[Mathf.Clamp((int)(progress * (strand0.Count - 4)), 0, strand0.Count - 1)].position : transform.position;
+    public Vector3 Strand1LabelPos => strand1.Count > 2 ? strand1[Mathf.Clamp((int)(progress * (strand1.Count - 4)), 0, strand1.Count - 1)].position : transform.position;
+    public Vector3 UnwoundHBondPos => hBonds.Count > 0 ? hBonds[hBonds.Count - 1].position : transform.position;
+
+    public bool TryGetActiveFreeNucleotide(out Vector3 worldPos, out string label)
+    {
+        foreach (var fn in freeNucleotides)
+        {
+            if (fn.transform != null && fn.transform.gameObject.activeInHierarchy)
+            {
+                worldPos = fn.transform.position;
+                label = $"Свободный нуклеотид ({fn.transform.name.Split('_')[2]})";
+                return true;
+            }
+        }
+        worldPos = Vector3.zero;
+        label = "";
+        return false;
+    }
+
+    public IEnumerable<(Vector3 pos, string label)> GetAllNucleotideLabels()
+    {
+        for (int i = 0; i < strand0.Count; i++)
+        {
+            if (strand0[i] != null)
+            {
+                string[] parts = strand0[i].name.Split('_');
+                yield return (strand0[i].position, parts.Length > 2 ? parts[2] : "");
+            }
+            if (strand1[i] != null)
+            {
+                string[] parts = strand1[i].name.Split('_');
+                yield return (strand1[i].position, parts.Length > 2 ? parts[2] : "");
+            }
+        }
+        foreach (var fn in freeNucleotides)
+        {
+            if (fn.transform != null && fn.transform.gameObject.activeInHierarchy)
+            {
+                string[] parts = fn.transform.name.Split('_');
+                yield return (fn.transform.position, parts.Length > 2 ? parts[2] : "");
+            }
+        }
+    }
+
 
 
     private string sequence;
